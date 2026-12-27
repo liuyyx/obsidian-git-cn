@@ -1,35 +1,45 @@
 import type ObsidianGit from "src/main";
 
 /**
- * 加速站（gh.liuyyx.top 这类 GitHub 镜像）：
- * 用仓库级 git config 的 url.<镜像>/https://github.com/.insteadOf 把
- * fetch / pull / ls-remote 改走镜像；push 仍走原来的 github 地址
- * （同时给 origin 设 pushurl，避免 push 被写进只读镜像）。
+ * 加速站（如 https://gh.liuyyx.top）：
+ *  - 开启：remote.origin.url 改成 镜像/原地址（fetch、pull 走镜像），
+ *          remote.origin.pushurl 设回原地址（push 仍直连 github）。
+ *  - 关闭：把 url 还原、pushurl 清掉。
+ * 说明：不能用 url.*.insteadOf，因为它连 pushurl 一起改写。
  */
-export const ACCEL_KEY = (base: string) =>
+export const ACCEL_INSTEADOF = (base: string) =>
     `url.${base.replace(/\/+$/, "")}/https://github.com/.insteadOf`;
+
+function strip(base: string, url: string): string {
+    const b = base.replace(/\/+$/, "");
+    return url.startsWith(b + "/") ? url.slice(b.length + 1) : url;
+}
 
 export async function applyAccelerator(plugin: ObsidianGit): Promise<void> {
     const gm = plugin.gitManager;
     if (!gm || !plugin.gitReady) return;
-    const base = (plugin.settings.acceleratorBase || "").trim();
-    const key = ACCEL_KEY(base || "https://gh.liuyyx.top");
+    const base = (plugin.settings.acceleratorBase || "https://gh.liuyyx.top")
+        .trim()
+        .replace(/\/+$/, "");
 
-    if (plugin.settings.acceleratorEnabled && base) {
-        // 记住原始 remote 地址，push 走它
-        const rawUrl = await gm.getConfig("remote.origin.url");
-        const curPush = await gm.getConfig("remote.origin.pushurl");
-        if (rawUrl && !curPush && !rawUrl.startsWith(base)) {
-            await gm.setConfig("remote.origin.pushurl", rawUrl);
+    // 清理旧版留下的 insteadOf
+    await gm.setConfig(ACCEL_INSTEADOF(base), undefined).catch(() => {});
+
+    const url = await gm.getConfig("remote.origin.url");
+    if (!url) return;
+
+    if (plugin.settings.acceleratorEnabled) {
+        if (!url.startsWith(base + "/")) {
+            await gm.setConfig("remote.origin.url", base + "/" + url);
+            await gm.setConfig("remote.origin.pushurl", url);
         }
-        await gm.setConfig(key, "https://github.com/");
         plugin.displayMessage?.(`已启用加速站：${base}`);
     } else {
-        await gm.setConfig(key, undefined);
-        const rawUrl = await gm.getConfig("remote.origin.url");
-        const curPush = await gm.getConfig("remote.origin.pushurl");
-        if (curPush && rawUrl && curPush === rawUrl) {
-            await gm.setConfig("remote.origin.pushurl", undefined);
+        if (url.startsWith(base + "/")) {
+            const plain = strip(base, url);
+            await gm.setConfig("remote.origin.url", plain);
+            const p = await gm.getConfig("remote.origin.pushurl");
+            if (p === plain) await gm.setConfig("remote.origin.pushurl", undefined);
         }
     }
 }
