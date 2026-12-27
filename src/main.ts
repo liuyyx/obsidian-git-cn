@@ -17,6 +17,7 @@ import { ObsidianGitSettingsTab } from "src/setting/settings";
 import { StatusBar } from "src/statusBar";
 import AutomaticsManager from "./automaticsManager";
 import { QuickSync } from "./quickSync";
+import { applyAccelerator } from "./accelerator";
 import { detectLang, setLang } from "./i18n";
 import { addCommmands } from "./commands";
 import {
@@ -623,7 +624,12 @@ export default class ObsidianGit extends Plugin {
             const result = await manager.checkRequirements();
             if (!isCurrent()) return;
             this.repositoryMissing = result === "missing-repo";
-            if (result === "valid") this.gitReady = true;
+            if (result === "valid") {
+                this.gitReady = true;
+                void applyAccelerator(this).catch((e) =>
+                    console.error("[accelerator]", e)
+                );
+            }
             this.app.workspace.trigger("obsidian-git:repository-state-changed");
             const pausedAutomatics = this.localStorage.getPausedAutomatics();
             switch (result) {
@@ -754,6 +760,9 @@ export default class ObsidianGit extends Plugin {
                 );
             }
             this.gitReady = true;
+            void applyAccelerator(this).catch((e) =>
+                console.error("[accelerator]", e)
+            );
         } finally {
             this.app.workspace.trigger("obsidian-git:repository-state-changed");
         }

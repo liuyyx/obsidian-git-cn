@@ -16,6 +16,8 @@ export const DEFAULT_SETTINGS: ObsidianGitSettings = {
     quickAutoSaveOnExit: false,
     quickAutoSaveDelaySec: 2,
     quickCheckOnFocus: false,
+    acceleratorEnabled: false,
+    acceleratorBase: "https://gh.liuyyx.top",
     autoPushInterval: 0,
     autoPullInterval: 0,
     autoPullOnBoot: false,

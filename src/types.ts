@@ -31,6 +31,8 @@ export interface ObsidianGitSettings {
     quickAutoSaveDelaySec: number;
     /** 窗口重新获得焦点时检查本地/远端一致性 */
     quickCheckOnFocus: boolean;
+    acceleratorEnabled: boolean;
+    acceleratorBase: string;
     autoPushInterval: number;
     autoPullInterval: number;
     autoPullOnBoot: boolean;

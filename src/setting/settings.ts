@@ -156,6 +156,15 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
         if (storedKey === "importShellEnvironment") {
             await this.plugin.reloadGitManager();
         }
+        if (
+            storedKey === "acceleratorEnabled" ||
+            storedKey === "acceleratorBase"
+        ) {
+            const { applyAccelerator } = await import("src/accelerator");
+            await applyAccelerator(this.plugin).catch((error) =>
+                this.plugin.displayError(error)
+            );
+        }
 
         const automaticTypes = AUTOMATIC_RELOADS[storedKey];
         if (automaticTypes) {
@@ -239,6 +248,20 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         "quickCheckOnFocus",
                         "回到 Obsidian 时自动比较本地和远端，不一致就让你选推送 / 拉取 / 忽略。"
                     ),
+                    this.toggle(
+                        "拉取走加速站（gh.liuyyx.top 等镜像）",
+                        "acceleratorEnabled",
+                        "fetch / pull 改走镜像地址；push 仍走 github 原地址。仅对 HTTPS 的远程生效。"
+                    ),
+                    {
+                        name: "加速站地址",
+                        desc: "镜像根地址，如 https://gh.liuyyx.top（留空则用默认）。改完自动重新应用。",
+                        control: {
+                            type: "text",
+                            key: "acceleratorBase",
+                            disabled: () => !this.settings.acceleratorEnabled,
+                        },
+                    },
                     this.toggle(
                         t("settings.use-separate-commit-and-push-intervals"),
                         "differentIntervalCommitAndPush",
