@@ -39,7 +39,8 @@ export async function applyAccelerator(plugin: ObsidianGit): Promise<void> {
             const plain = strip(base, url);
             await gm.setConfig("remote.origin.url", plain);
             const p = await gm.getConfig("remote.origin.pushurl");
-            if (p === plain) await gm.setConfig("remote.origin.pushurl", undefined);
+            if (p === plain)
+                await gm.setConfig("remote.origin.pushurl", undefined);
         }
     }
 }

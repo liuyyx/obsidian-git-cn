@@ -555,7 +555,10 @@ export default class ObsidianGit extends Plugin {
         // 应用界面语言
         const lang =
             this.settings.interfaceLanguage === "auto"
-                ? detectLang(window.localStorage.getItem("language") ?? navigator.language)
+                ? detectLang(
+                      window.localStorage.getItem("language") ??
+                          navigator.language
+                  )
                 : this.settings.interfaceLanguage;
         setLang(lang);
     }

@@ -6,7 +6,8 @@ import type ObsidianGit from "./main";
  *  - 离开编辑器（active-leaf-change 到非 markdown 视图）时自动 commit + push
  *  - 回到 Obsidian / 手动拉取时，先比较本地与远端，不一致就弹窗让用户选
  */
-export type Divergence = "same" | "local-ahead" | "remote-ahead" | "diverged" | "unknown";
+export type Divergence =
+    "same" | "local-ahead" | "remote-ahead" | "diverged" | "unknown";
 
 export class QuickSync {
     private timer?: number;

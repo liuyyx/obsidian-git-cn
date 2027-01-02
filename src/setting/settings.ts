@@ -203,7 +203,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
         return [
             {
                 name: t("settings.git-is-not-ready"),
-                desc: t("settings.when-the-repository-is-ready-automatic-routines-"),
+                desc: t(
+                    "settings.when-the-repository-is-ready-automatic-routines-"
+                ),
                 visible: () => !this.plugin.gitReady,
                 status: "warning",
             },
@@ -279,8 +281,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: t("settings.auto-automatic-after-stopping-file-edits"),
-                        desc: t("settings.requires-the-automatic-interval-not-to-be-0-wait"),
+                        name: t(
+                            "settings.auto-automatic-after-stopping-file-edits"
+                        ),
+                        desc: t(
+                            "settings.requires-the-automatic-interval-not-to-be-0-wait"
+                        ),
                         control: {
                             type: "toggle",
                             key: "autoBackupAfterFileChange",
@@ -289,8 +295,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: t("settings.start-the-automatic-automatic-timer-from-the-lat"),
-                        desc: t("settings.sets-the-last-auto-automatic-timestamp-to-the-la"),
+                        name: t(
+                            "settings.start-the-automatic-automatic-timer-from-the-lat"
+                        ),
+                        desc: t(
+                            "settings.sets-the-last-auto-automatic-timestamp-to-the-la"
+                        ),
                         control: {
                             type: "toggle",
                             key: "setLastSaveToLastCommit",
@@ -300,7 +310,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.auto-push-interval-minutes"),
-                        desc: t("settings.push-commits-every-x-minutes-set-to-0-to-disable"),
+                        desc: t(
+                            "settings.push-commits-every-x-minutes-set-to-0-to-disable"
+                        ),
                         control: {
                             type: "number",
                             key: "autoPushInterval",
@@ -313,7 +325,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.auto-pull-interval-minutes"),
-                        desc: t("settings.pull-changes-every-x-minutes-set-to-0-to-disable"),
+                        desc: t(
+                            "settings.pull-changes-every-x-minutes-set-to-0-to-disable"
+                        ),
                         control: {
                             type: "number",
                             key: "autoPullInterval",
@@ -324,7 +338,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.auto-automatic-glob-mode"),
-                        desc: t("settings.exclude-leaves-matching-files-unstaged-include-s"),
+                        desc: t(
+                            "settings.exclude-leaves-matching-files-unstaged-include-s"
+                        ),
                         control: {
                             type: "dropdown",
                             key: "autoCommitGlobMode",
@@ -336,7 +352,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.globs-for-auto-automatic"),
-                        desc: t("settings.one-repository-relative-git-glob-per-line-with-a"),
+                        desc: t(
+                            "settings.one-repository-relative-git-glob-per-line-with-a"
+                        ),
                         control: {
                             type: "textarea",
                             key: "autoCommitGlobs",
@@ -350,7 +368,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     ),
                     {
                         name: t("settings.commit-message-on-auto-automatic"),
-                        desc: t("settings.placeholders-date-hostname-numfiles-and-files"),
+                        desc: t(
+                            "settings.placeholders-date-hostname-numfiles-and-files"
+                        ),
                         control: {
                             type: "textarea",
                             key: "autoCommitMessage",
@@ -374,7 +394,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     ),
                     {
                         name: t("settings.commit-message-on-manual-commit"),
-                        desc: t("settings.placeholders-date-hostname-numfiles-and-files-le"),
+                        desc: t(
+                            "settings.placeholders-date-hostname-numfiles-and-files-le"
+                        ),
                         render: (setting) => {
                             setting.addTextArea((text) => {
                                 text.setValue(this.settings.commitMessage);
@@ -400,7 +422,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.commit-message-script"),
-                        desc: t("settings.run-with-sh-c-to-generate-a-commit-message-place"),
+                        desc: t(
+                            "settings.run-with-sh-c-to-generate-a-commit-message-place"
+                        ),
                         visible: () => Platform.isDesktopApp,
                         control: { type: "text", key: "commitMessageScript" },
                     },
@@ -435,7 +459,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.hostname-placeholder-replacement"),
-                        desc: t("settings.set-a-hostname-for-this-device-defaults-to-the-o"),
+                        desc: t(
+                            "settings.set-a-hostname-for-this-device-defaults-to-the-o"
+                        ),
                         render: (setting) => {
                             setting.addText((text) =>
                                 text
@@ -468,7 +494,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     this.toggle(
-                        t("settings.list-filenames-affected-by-commit-in-the-commit-"),
+                        t(
+                            "settings.list-filenames-affected-by-commit-in-the-commit-"
+                        ),
                         "listChangedFilesInMessageBody"
                     ),
                 ],
@@ -522,7 +550,7 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                                 "Choose which side to favor when pulling remote changes."
                             ),
                             this.toggle(
-                        t("settings.pull-on-startup"),
+                                t("settings.pull-on-startup"),
                                 "autoPullOnBoot",
                                 "Automatically pull commits when Obsidian starts."
                             ),
@@ -534,7 +562,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         items: [
                             {
                                 name: t("settings.push-on-commit-and-sync"),
-                                desc: t("settings.push-after-committing-disabling-turns-commit-and"),
+                                desc: t(
+                                    "settings.push-after-committing-disabling-turns-commit-and"
+                                ),
                                 render: (setting) => {
                                     setting.addToggle((toggle) =>
                                         toggle
@@ -551,13 +581,13 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                                 },
                             },
                             this.toggle(
-                        t("settings.pull-on-commit-and-sync"),
+                                t("settings.pull-on-commit-and-sync"),
                                 "pullBeforePush",
                                 "Pull commits as part of commit-and-sync."
                             ),
                             {
                                 ...this.toggle(
-                        t("settings.squash-commits-before-push"),
+                                    t("settings.squash-commits-before-push"),
                                     "squashCommitsBeforePush",
                                     "Combine local unpushed commits into one before pushing. No force-push is needed."
                                 ),
@@ -570,7 +600,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
             {
                 type: "page",
                 name: t("settings.editor"),
-                desc: t("settings.merge-conflict-resolution-hunk-controls-and-line"),
+                desc: t(
+                    "settings.merge-conflict-resolution-hunk-controls-and-line"
+                ),
                 visible: ready,
                 items: [
                     this.dropdown(
@@ -590,12 +622,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         visible: desktop,
                         items: [
                             this.toggle(
-                        t("settings.signs"),
+                                t("settings.signs"),
                                 "hunks.showSigns",
                                 "Show colored change markers in the editor and stage, reset, or preview hunks."
                             ),
                             this.toggle(
-                        t("settings.hunk-commands"),
+                                t("settings.hunk-commands"),
                                 "hunks.hunkCommands",
                                 "Commands to stage and reset hunks and navigate between them."
                             ),
@@ -613,7 +645,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     {
                         type: "page",
                         name: t("settings.line-author-information"),
-                        desc: t("settings.commit-hash-author-date-and-age-coloring-next-to"),
+                        desc: t(
+                            "settings.commit-hash-author-date-and-age-coloring-next-to"
+                        ),
                         visible: desktop,
                         page: () => new LineAuthorSettingsPage(this),
                     },
@@ -629,13 +663,19 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         heading: "Source control view",
                         items: [
                             this.toggle(
-                        t("settings.automatically-refresh-source-control-view-on-fil"),
+                                t(
+                                    "settings.automatically-refresh-source-control-view-on-fil"
+                                ),
                                 "refreshSourceControl",
                                 "Disable on slower machines if this causes lag."
                             ),
                             {
-                                name: t("settings.source-control-view-refresh-interval"),
-                                desc: t("settings.milliseconds-to-wait-after-a-file-change-before-"),
+                                name: t(
+                                    "settings.source-control-view-refresh-interval"
+                                ),
+                                desc: t(
+                                    "settings.milliseconds-to-wait-after-a-file-change-before-"
+                                ),
                                 control: {
                                     type: "number",
                                     key: "refreshSourceControlTimer",
@@ -660,8 +700,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                                 visible: desktop,
                             },
                             {
-                                name: t("settings.split-diff-computation-time-limit-ms"),
-                                desc: t("settings.maximum-milliseconds-to-compute-a-detailed-split"),
+                                name: t(
+                                    "settings.split-diff-computation-time-limit-ms"
+                                ),
+                                desc: t(
+                                    "settings.maximum-milliseconds-to-compute-a-detailed-split"
+                                ),
                                 visible: desktop,
                                 control: {
                                     type: "number",
@@ -688,7 +732,7 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                                 "Show the commit author in the history view."
                             ),
                             this.toggle(
-                        t("settings.show-date"),
+                                t("settings.show-date"),
                                 "dateInHistoryView",
                                 "Uses the {{date}} placeholder format."
                             ),
@@ -713,7 +757,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     ),
                     {
                         ...this.toggle(
-                        t("settings.show-notifications-when-nothing-changed"),
+                            t(
+                                "settings.show-notifications-when-nothing-changed"
+                            ),
                             "showNoChangesNotifications",
                             "Also notify when a commit or push finds no changes."
                         ),
@@ -735,7 +781,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         "Restart Obsidian for this change to take effect."
                     ),
                     this.toggle(
-                        t("settings.show-the-count-of-modified-files-in-the-status-b"),
+                        t(
+                            "settings.show-the-count-of-modified-files-in-the-status-b"
+                        ),
                         "changedFilesInStatusBar"
                     ),
                 ],
@@ -765,7 +813,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.git-server-password-or-access-token"),
-                        desc: t("settings.select-or-create-a-secret-stored-on-this-device-"),
+                        desc: t(
+                            "settings.select-or-create-a-secret-stored-on-this-device-"
+                        ),
                         visible: mobile,
                         render: (setting) => {
                             setting.addComponent((el) =>
@@ -806,11 +856,13 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
             {
                 type: "page",
                 name: t("settings.advanced"),
-                desc: t("settings.repository-paths-git-environment-and-device-opti"),
+                desc: t(
+                    "settings.repository-paths-git-environment-and-device-opti"
+                ),
                 items: [
                     {
                         ...this.toggle(
-                        t("settings.update-submodules"),
+                            t("settings.update-submodules"),
                             "updateSubmodules",
                             "Commit-and-sync and pull update submodules. Tracking branches must be configured for each submodule."
                         ),
@@ -818,7 +870,7 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         ...this.toggle(
-                        t("settings.submodule-recurse-checkout-switch"),
+                            t("settings.submodule-recurse-checkout-switch"),
                             "submoduleRecurseCheckout",
                             "Recurse checkout on submodules when switching the root repository."
                         ),
@@ -832,7 +884,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     ),
                     {
                         name: t("settings.git-inactivity-timeout-seconds"),
-                        desc: t("settings.abort-git-commands-after-this-many-seconds-witho"),
+                        desc: t(
+                            "settings.abort-git-commands-after-this-many-seconds-witho"
+                        ),
                         visible: desktop,
                         control: {
                             type: "number",
@@ -844,7 +898,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.custom-git-binary-path"),
-                        desc: t("settings.path-to-the-git-executable-for-a-custom-installa"),
+                        desc: t(
+                            "settings.path-to-the-git-executable-for-a-custom-installa"
+                        ),
                         visible: desktop,
                         render: (setting) => {
                             setting.addText((text) =>
@@ -862,7 +918,7 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         ...this.toggle(
-                        t("settings.import-shell-environment"),
+                            t("settings.import-shell-environment"),
                             "importShellEnvironment",
                             "Use your shell's exported variables to find installed tools and SSH agents. Bash, Zsh, and Fish on macOS and Linux."
                         ),
@@ -890,7 +946,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: t("settings.additional-path-environment-variable-paths"),
+                        name: t(
+                            "settings.additional-path-environment-variable-paths"
+                        ),
                         desc: t("settings.one-path-per-line"),
                         visible: desktop,
                         render: (setting) => {
@@ -910,8 +968,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: t("settings.reload-with-new-environment-variables"),
-                        desc: t("settings.refresh-the-shell-environment-and-apply-the-conf"),
+                        name: t(
+                            "settings.reload-with-new-environment-variables"
+                        ),
+                        desc: t(
+                            "settings.refresh-the-shell-environment-and-apply-the-conf"
+                        ),
                         visible: desktop,
                         render: (setting) => {
                             setting.addButton((button) =>
@@ -926,7 +988,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                     },
                     {
                         name: t("settings.repository-folder-within-the-vault"),
-                        desc: t("settings.choose-the-folder-containing-the-git-repository-"),
+                        desc: t(
+                            "settings.choose-the-folder-containing-the-git-repository-"
+                        ),
                         control: {
                             type: "folder",
                             key: "basePath",
@@ -942,8 +1006,12 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: t("settings.custom-git-directory-path-instead-of-git"),
-                        desc: t("settings.resolved-from-the-custom-base-path-or-vault-root"),
+                        name: t(
+                            "settings.custom-git-directory-path-instead-of-git"
+                        ),
+                        desc: t(
+                            "settings.resolved-from-the-custom-base-path-or-vault-root"
+                        ),
                         control: {
                             type: "text",
                             key: "gitDir",
@@ -985,7 +1053,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                         items: [
                             {
                                 name: t("settings.copy-debug-information"),
-                                desc: t("settings.may-contain-sensitive-settings"),
+                                desc: t(
+                                    "settings.may-contain-sensitive-settings"
+                                ),
                                 render: (setting) => {
                                     setting.addButton((button) =>
                                         button
@@ -1029,7 +1099,9 @@ export class ObsidianGitSettingsTab extends PluginSettingTab {
                 items: [
                     {
                         name: t("settings.donate"),
-                        desc: t("settings.support-continued-development-of-the-plugin"),
+                        desc: t(
+                            "settings.support-continued-development-of-the-plugin"
+                        ),
                         render: (setting) => {
                             setting.addButton((button) => {
                                 const link =
